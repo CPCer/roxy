@@ -554,7 +554,7 @@ function overwriteRules(params) {
         ai_proxy_rules: {
             type: "http",
             path: "./AI_ruleset/VPSDance_Clash_global.yaml",
-            url: "https://cdn.jsdelivr.net/gh/VPSDance/ai_proxy_rules@main/rules/clash/global.yaml",
+            url: "https://cdn.jsdelivr.net/gh/VPSDance/ai-proxy-rules@main/rules/clash/global.yaml",
             behavior: "classical",
             interval: 43200,
             format: "yaml",
