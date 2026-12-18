@@ -15,15 +15,15 @@ function main(params) {
 
 const GENERATED_FAKE_IP_FILTER = [
     // GENERATED FAKE-IP-FILTER START
+    "+.lan",
     "+.m2m",
-    "injections.adguard.org",
-    "local.adguard.org",
     "+.bogon",
     "+.local",
-    "+.lan",
     "+.internal",
+    "+.home.arpa",
     "+.localdomain",
-    "home.arpa",
+    "local.adguard.org",
+    "injections.adguard.org",
     "dns.msftncsi.com",
     "*.srv.nintendo.net",
     "*.stun.playstation.net",
