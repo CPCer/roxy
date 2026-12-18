@@ -236,7 +236,6 @@ function overwriteBasicOptions(params) {
         },
         "unified-delay": true,
         "tcp-concurrent": true,
-        "global-client-fingerprint": "chrome",
         sniffer: {
             enable: true,
             sniff: {
