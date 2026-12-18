@@ -22,17 +22,80 @@ const GENERATED_FAKE_IP_FILTER = [
     "+.internal",
     "+.home.arpa",
     "+.localdomain",
-    "local.adguard.org",
-    "injections.adguard.org",
-    "dns.msftncsi.com",
-    "*.srv.nintendo.net",
-    "*.stun.playstation.net",
-    "xbox.*.microsoft.com",
-    "*.xboxlive.com",
+    '+.connectivitycheck.gstatic.com',
+    '+.gstatic.com',
+    '+.qualcomm.com',
+    '*.captive.apple.com',
+    // STUN / P2P / 遊戲聯機與語音握手 (Xbox/NS/PS)
+    '+.stun.*.*',
+    '+.stun.*.*.*',
+    '+.p2p.*',
+    'xbox.*.*.microsoft.com',
+    '*.*.xboxlive.com',
+    '*.*.stun.playstation.net',
+    '*.*.*.srv.nintendo.net',
+    'speedtest.cros.wr.pvp.net',
+    //'*.frontierstore.net',
+    '*.frontierservices.io',
+    //'*.elitedangerous.com',
+    '*.zaonce.net', // Frontier 官方 P2P 握手与服务域名
+    // 常见游戲內置語音服务 (如 Vivox)
+    '*.vivox.com',
+    '*.vivox.*',
+    // 國內 HTTPDNS 接口
+    '+.httpdns.*',
+    'httpdns.*',
+    // QQ快速登录检测失败
+    "localhost.ptlogin2.qq.com",
+    "localhost.sec.qq.com",
+    // 特殊收集
+    '+.adguard.org',
+    'local.adguard.org',
+    'injections.adguard.org',
+    '+.market.xiaomi.com',
+    'localhost.work.weixin.qq.com',
+    '+.webextension.org', //ip flag擴充組件
+    // 8. 繼承舊版 音樂站
+    // 'swscan.apple.com',
+    // 'mesu.apple.com', 
+    // - 'swquery.apple.com'
+    // - 'swdownload.apple.com'
+    //- 'swcdn.apple.com'
+    //- 'swdist.apple.com'shadowrocket都不需要
+    'music.163.com',
+    '*.music.163.com',
+    '*.126.net',
+    'musicapi.taihe.com',
+    'music.taihe.com',
+    'songsearch.kugou.com',
+    'trackercdn.kugou.com',
+    '*.kuwo.cn',
+    'api-jooxtt.sanook.com',
+    'api.joox.com',
+    'y.qq.com',
+    '*.y.qq.com',
+    'streamoc.music.tc.qq.com',
+    'mobileoc.music.tc.qq.com',
+    'isure.stream.qqmusic.qq.com',
+    'dl.stream.qqmusic.qq.com',
+    'aqqmusic.tc.qq.com',
+    'amobile.music.tc.qq.com',
+    '*.music.migu.cn',
+    'music.migu.cn',
+    'speedtest.cros.wr.pvp.net',
+    // 9. 直播站和解析站等
+    '+.jjvip8.com',
+    'www.douyu.com',
+    'activityapi.huya.com',
+    'activityapi.huya.com.w.cdngslb.com',
+    'www.bilibili.com',
+    'api.bilibili.com',
+    'a.w.bilicdn1.com',
+    '+.334837632.xyz',
+    '*.mcdn.bilivideo.cn',
     "*.turn.twilio.com",
     "*.stun.twilio.com",
     "stun.syncthing.net",
-    "stun.*",
     "lancache.steamcontent.com",
     // GENERATED FAKE-IP-FILTER END
 ];
@@ -346,6 +409,11 @@ function overwriteProxyGroups(params) {
             name: "TW - 手动选择",
             regex: new RegExp(`^(?=.*${includeTerms.TW})(?!.*${excludeTerms}).*$`, "i"),
             icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png"
+        },
+        {
+            name: "其它 - 手动选择",
+            regex: new RegExp(`^(?!.*(?:${allCountryTerms}|${excludeTerms})).*$`, "i"),
+            icon: "https://raw.githubusercontent.com/Orz-3/Alpha/other.png"
         }
     ];
 
@@ -384,7 +452,7 @@ function overwriteProxyGroups(params) {
             name: "手动选择",
             type: "select",
             icon: "https://raw.githubusercontent.com/Orz-3/mini/master/Color/Cylink.png",
-            proxies: ["HK - 手动选择", "JP - 手动选择", "KR - 手动选择", "SG - 手动选择", "US - 手动选择", "UK - 手动选择", "FR - 手动选择", "DE - 手动选择", "TW - 手动选择"],
+            proxies: ["HK - 手动选择", "JP - 手动选择", "KR - 手动选择", "SG - 手动选择", "US - 手动选择", "UK - 手动选择", "FR - 手动选择", "DE - 手动选择", "TW - 手动选择", "其它 - 手动选择"],
         },
         {
             name: "自动选择",
