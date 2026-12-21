@@ -534,6 +534,7 @@ function overwriteRules(params) {
         "RULE-SET,stream_non_ip,US - 自动选择",
         "RULE-SET,telegram_non_ip,✈️ 电报信息",
         "RULE-SET,apple_cdn,DIRECT",
+        "RULE-SET,Steam_CN,DIRECT",
         "RULE-SET,download_domainset,🎯 节点选择",
         "RULE-SET,download_non_ip,🎯 节点选择",
         "RULE-SET,microsoft_cdn_non_ip,DIRECT",
@@ -626,6 +627,15 @@ function overwriteRules(params) {
             interval: 43200,
             format: "yaml",
             proxy: "🎯 节点选择"
+        },
+        Steam_CN:{
+            type: "http",
+            path: "./rule_set/cutethotw_ClashRule_Steam_CN.list",
+            url: "https://github.com/cutethotw/ClashRule/raw/refs/heads/main/Rule/Compat/SteamCN.list",
+            behavior: "classical",
+            interval: 43200,
+            format: "text",
+            proxy: "🎯 节点选择"  
         },
         Google_rules: {
             type: "http",
